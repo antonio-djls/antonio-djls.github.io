@@ -199,16 +199,6 @@ dd {
   width: 100%;
   height: 100%;
 }
-.field-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.035em;
-  padding-top: 3px;
-}
 .page-header h1 {
   color: var(--heading);
   font-size: 38px;
@@ -216,9 +206,6 @@ dd {
   font-weight: 400;
   letter-spacing: -0.035em;
   margin: 34px 0 6px;
-}
-.role {
-  font-size: 18px;
 }
 .link-directory {
   margin-top: 25px;
@@ -309,11 +296,6 @@ dd {
   padding: 0;
   border: 0;
 }
-.section-aside {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-decoration: none;
-}
 .project + .project {
   margin-top: 27px;
 }
@@ -380,23 +362,6 @@ dd {
   font-size: 13px;
   color: var(--muted);
 }
-.page-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-top: 1px solid var(--border);
-  margin-top: 46px;
-  padding: 18px 0 30px;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-}
-.page-footer a {
-  color: var(--muted);
-  text-decoration: none;
-}
 @media (max-width: 1150px) {
   .sidebar {
     position: static;
@@ -444,16 +409,9 @@ dd {
   .field-strip {
     height: 91px;
   }
-  .field-caption {
-    font-size: 9px;
-    letter-spacing: 0.01em;
-  }
   .page-header h1 {
     font-size: 33px;
     margin-top: 29px;
-  }
-  .role {
-    font-size: 17px;
   }
   .link-directory {
     font-size: 12px;
@@ -481,9 +439,6 @@ dd {
   .skill-group small {
     font-size: 11px;
   }
-  .section-aside {
-    font-size: 10px;
-  }
   .project p {
     font-size: 16px;
   }
@@ -495,9 +450,6 @@ dd {
   }
   .email-line > a {
     font-size: 14px;
-  }
-  .page-footer {
-    font-size: 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
