@@ -1,29 +1,55 @@
-# Antônio Jorge — portfólio
+# Antônio Jorge — site pessoal
 
-Site pessoal minimalista, inspirado na organização direta de sylvanfranklin.com e na linguagem editorial de ewan.my. Coluna de leitura, índice lateral, links profissionais, fontes locais e temas claro/escuro. Inclui as seções Início, Sobre, Habilidades, Projetos e Contato.
+Portfólio atual em React e Vite, com temas claro/escuro e uma animação decorativa em WebGPU. Sem WebGPU, a animação usa SVG. O movimento respeita a preferência por movimento reduzido e suspende o processamento quando a faixa sai da tela ou a aba fica oculta.
 
-## Rodar localmente
+## Organização
+
+```text
+src/                       Código do site novo
+  App.jsx                  Estrutura e interações da página
+  content.js               Textos, habilidades, projetos e contatos
+  main.jsx                 Entrada do React
+  index.css                Estilos e layouts responsivos
+  components/LightField.jsx Renderização WebGPU
+  shaders/light-field.wgsl  Shader da animação
+public/                    Arquivos estáticos do site novo
+  CNAME                    Domínio antoniojorge.com
+  favicon.svg
+  fonts/                   Fontes e licenças
+legacy/site-anterior/      Cópia do código anterior, sem participar do build atual
+index.html                 Entrada HTML do site novo
+dist/                      Build local gerado pelo Vite, ignorado pelo Git
+```
+
+O histórico e a origem dos arquivos antigos estão em [legacy/README.md](legacy/README.md).
+
+## Desenvolvimento
 
 ```sh
-npm install
+npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Abra http://localhost:5173. O Vite atualiza a página automaticamente durante as alterações.
+Abra http://localhost:5173. Para conferir a versão de produção:
 
 ```sh
 npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-## Editar
+## Branches e publicação
 
-- `content.js`: textos, habilidades, projetos e contatos.
-- `App.jsx`: estrutura e interações da página.
-- `LightField.jsx`: ciclo de renderização e interação com WebGPU.
-- `shaders/light-field.wgsl`: estudo de linhas discreto executado na GPU, limitado à faixa do topo.
-- `index.css`: tipografia, cores e layouts responsivos.
+- `main`: código-fonte principal; o site novo entrou diretamente no commit `2ebf868`, sem PR.
+- `chore/organizar-site`: separação dos arquivos atuais e históricos para revisão por PR.
+- `gh-pages`: somente os arquivos compilados que o GitHub Pages publica. Não é a branch de desenvolvimento.
+- Tag `baseline-2026-12-15` (`8d7490a`): referência local do código anterior; a cópia em `legacy/site-anterior/` usa esse commit.
 
-A camada WebGPU é decorativa. Sem suporte, as mesmas ondas são animadas em SVG. O movimento é contínuo, independente do cursor, sem botão de pausa na página. A animação respeita a preferência do sistema por movimento reduzido e suspende o processamento quando a faixa sai da tela ou a aba fica oculta. A aparência e a leitura não dependem da GPU. A escolha de tema é salva apenas no navegador.
+Atualizar a `main` não publica o site automaticamente. Depois de revisar e integrar as alterações, execute a partir da raiz:
 
-O código-fonte do novo site fica na branch `main`. O GitHub Pages publica o domínio https://antoniojorge.com a partir da branch `gh-pages`; atualizar a `main` não altera automaticamente o site publicado. Para publicar a versão atual, execute `npm run deploy`.
+```sh
+npm run deploy
+```
+
+O script gera o build e envia o conteúdo de `dist/` para `gh-pages`. O Vite copia `public/CNAME` para o build, preservando o domínio https://antoniojorge.com. Depois da publicação, confira o resultado no GitHub Pages e no domínio.
+
+O diretório `legacy/` não é importado pelo site novo nem copiado para `dist/`. O Tailwind do projeto atual procura classes apenas em `index.html` e `src/`.

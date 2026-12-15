@@ -7,7 +7,7 @@ import {
   skillGroups,
   socialLinks,
 } from "./content";
-import LightField from "./LightField";
+import LightField from "./components/LightField.jsx";
 
 function ContactLink({ children, href, ...props }) {
   return (
