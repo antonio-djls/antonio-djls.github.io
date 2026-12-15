@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import shader from "./shaders/light-field.wgsl?raw";
+import shader from "../shaders/light-field.wgsl?raw";
 
 // Native WebGPU: a single triangle and one small uniform buffer.
 export default function LightField({ paused, theme = "light", onStatus }) {
